@@ -60,6 +60,18 @@
       `<g class="bob">` + box(30, 0, 18, 48, 4, 32, PAPER) + `<circle cx="${P(42, 0, 38)[0]}" cy="${P(42, 0, 38)[1]}" r="6" fill="#27405f"/>` + poly([P(52, 0, 42), P(72, 0, 42), P(72, 0, 38), P(52, 0, 38)], "#081322") + poly([P(52, 0, 34), P(66, 0, 34), P(66, 0, 31), P(52, 0, 31)], "#b8934f") + `</g>` +
       `<g class="ping"><circle cx="${P(70, 40, 60)[0]}" cy="${P(70, 40, 60)[1]}" r="13" fill="#d4af6a"/><path d="M ${+P(70, 40, 60)[0] - 5} ${+P(70, 40, 60)[1] + 3} q5 -14 10 0 z" fill="#081322"/><circle cx="${P(70, 40, 60)[0]}" cy="${+P(70, 40, 60)[1] + 5}" r="1.8" fill="#081322"/></g>` +
       `<path class="flow" d="M ${P(54, 2, 30).join(" ")} L ${P(68, 36, 52).join(" ")}" fill="none" stroke="#4d8dff" stroke-width="2" stroke-dasharray="4 5"/>`),
+    // bookshelf + open book + calculator + assistant bubble
+    library: () => svg(
+      ground(160) +
+      box(-64, -48, 0, 44, 12, 4, STEEL) + box(-64, -48, 26, 44, 12, 3, STEEL) + box(-64, -48, 50, 44, 12, 3, STEEL) +
+      box(-64, -48, 0, 2, 12, 64, STEEL) + box(-22, -48, 0, 2, 12, 64, STEEL) +
+      [[GOLD, 18], [BLUE, 20], [PAPER, 16], [GOLD, 19], [BLUE, 15]].map(([c, h], i) => box(-60 + i * 7, -46, 4, 6, 9, h, c)).join("") +
+      [[BLUE, 18], [PAPER, 20], [GOLD, 17], [BLUE, 19]].map(([c, h], i) => box(-58 + i * 8, -46, 29, 7, 9, h, c)).join("") +
+      `<g class="bob">` + box(-10, -6, 18, 30, 24, 3, PAPER) + box(20, -6, 18, 30, 24, 3, PAPER) + box(-10, -6, 15, 60, 24, 3, GOLD) +
+      [0, 1, 2].map((i) => flat(-6, -2 + i * 6, 21.2, 22, 2.5, "#27405f") + flat(24, -2 + i * 6, 21.2, i === 1 ? 16 : 22, 2.5, i === 0 ? "#b8934f" : "#27405f")).join("") + `</g>` +
+      box(-48, 22, 0, 22, 18, 6, STEEL) + flat(-45, 25, 6.2, 16, 5, "#4d8dff") + [0, 1, 2].map((i) => flat(-45 + i * 6, 32, 6.2, 4, 4, i === 2 ? "#d4af6a" : "#f4f7fb")).join("") +
+      `<g class="ping"><rect x="${P(60, 30, 58)[0] - 18}" y="${P(60, 30, 58)[1] - 11}" width="36" height="22" rx="8" fill="#5b3df5"/><text x="${P(60, 30, 58)[0]}" y="${+P(60, 30, 58)[1] + 4}" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">AI</text></g>` +
+      `<path class="flow" d="M ${P(40, 10, 24).join(" ")} L ${P(58, 28, 48).join(" ")}" fill="none" stroke="#5b3df5" stroke-width="2" stroke-dasharray="4 5"/>`),
     // warehouse racks + material boxes + a pallet moving + a synced system panel
     stock: () => svg(
       ground(160) +
@@ -243,6 +255,11 @@
       `<div class="m-login"><div class="m-input">${T("البريد الإلكتروني", "Email")}</div><div class="m-input">••••••••</div><span class="m-btn">${T("دخول", "Sign in")}</span></div>`,
       `<div class="m-visitor"><b></b><div>${rows(3)}</div><span class="m-btn">${T("تسجيل الزائر", "Register visitor")}</span></div>`,
       `<div class="m-notify"><div class="m-bell"></div><div class="m-bubble">${T("زائر عند البوابة", "A visitor is at the gate")}</div></div>`,
+    ],
+    library: () => [
+      `<div class="m-filters"><div class="m-input">${T("ابحث عن كتاب أو مواصفة أو عقد", "Search for a book, spec or contract")}</div><div class="m-chips">${[T("مواصفات SEC", "SEC specs"), T("الفيديك", "FIDIC"), T("البرمجة", "Software")].map((x, i) => `<span class="m-chip ${i === 0 ? "on" : ""}" style="--i:${i}">${x}</span>`).join("")}</div></div>`,
+      `<div class="m-doc">${rows(5)}<span class="m-stamp">PDF</span></div>`,
+      `<div class="m-chat"><div class="m-bubble">${T("ما مقاس الكابل المناسب لهذا الحمل؟", "Which cable size suits this load?")}</div><span class="m-btn">ILTIZAM AI</span></div>`,
     ],
     stock: () => [
       `<div class="m-login"><div class="m-input">${T("اسم المستخدم", "Username")}</div><div class="m-input">••••••••</div><span class="m-btn">${T("دخول", "Sign in")}</span></div>`,

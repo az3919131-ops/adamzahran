@@ -93,6 +93,7 @@
     if ((out.version || 1) < 14) window.V13.stats14(out);
     if ((out.version || 1) < 15) window.V13.stats15(out);
     if ((out.version || 1) < 16) window.V16.apply(out);
+    if ((out.version || 1) < 17) window.V16.library17(out);
     out.stats = { ...seed.stats, ...(out.stats || {}) };
     out.sections.forEach((s) => { s.items = Array.isArray(s.items) ? s.items : []; if (s.visible === undefined) s.visible = true; });
     return out;
